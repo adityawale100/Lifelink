@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <item
+        android:id="@+id/home"
+        android:icon="@drawable/home_24dp_e3e3e3__1_"
+        android:title="Home" />
+
+    <item
+        android:id="@+id/medicine"
+        android:icon="@drawable/medical_information_24dp_000000"
+        android:title="Medicine Finder" />
+
+    <item
+        android:id="@+id/bmi"
+        android:icon="@drawable/calculate_24dp_000000"
+        android:title="BMI Calculator" />
+
+    <item
+        android:id="@+id/health"
+        android:icon="@drawable/health_and_safety_24dp_000000"
+        android:title="Health Tips" />
+
+    <item
+        android:id="@+id/emergency"
+        android:icon="@drawable/contact_emergency_24dp_000000"
+        android:title="Emergency Contacts" />
+
+    <item
+        android:id="@+id/settings"
+        android:icon="@drawable/settings_24dp_000000"
+        android:title="Settings" />
+
+    <item
+        android:id="@+id/about"
+        android:icon="@drawable/info_24dp_000000"
+        android:title="About" />
+
+    <item
+        android:id="@+id/logout"
+        android:icon="@drawable/logout_24dp_000000"
+        android:title="Logout" />
+
+</menu>

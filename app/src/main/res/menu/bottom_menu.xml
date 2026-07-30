@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/home"
+        android:icon="@drawable/home_24dp_e3e3e3__1_"
+        android:title="Home"/>
+
+    <item
+        android:id="@+id/health"
+        android:icon="@drawable/ecg_heart_24dp_cccccc_fill0_wght400_grad0_opsz24"
+        android:title="Health"/>
+
+    <!-- Empty item for FAB space -->
+    <item
+        android:id="@+id/add"
+        android:icon="@drawable/add_circle_24dp_18b7a2"
+        android:title="Add"/>
+
+    <item
+        android:id="@+id/donor"
+        android:icon="@drawable/bloodtype_24dp_cccccc"
+        android:title="Donor"/>
+
+    <item
+        android:id="@+id/profile"
+        android:icon="@drawable/person_outline_24dp_ffffff"
+        android:title="Profile"/>
+</menu>
