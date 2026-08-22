@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F9F7">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Title -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Find a Doctor"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#1B1B1B" />
+
+        <!-- Doctor Banner -->
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="160dp"
+            android:layout_marginTop="15dp"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="5dp">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:src="@drawable/doctorbanner"
+                android:scaleType="fitXY" />
+
+        </androidx.cardview.widget.CardView>
+
+
+        <!-- Search Doctor -->
+        <EditText
+            android:id="@+id/searchView"
+            android:layout_width="match_parent"
+            android:layout_height="50dp"
+            android:layout_marginTop="16dp"
+            android:background="@drawable/searchview"
+
+            android:hint="Search doctor or specialization" />
+
+
+        <!-- Available Doctors -->
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="Available Doctors"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#1B1B1B" />
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/doctorCard"
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="3dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp">
+
+                <!-- Doctor Image -->
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/imgDoctor"
+                    android:layout_width="82dp"
+                    android:layout_height="82dp"
+                    android:src="@drawable/ladiesdoctor"
+                    android:scaleType="centerCrop"
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#10A36A"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Call Button -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCall"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#45A04A"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:icon="@drawable/call_24px"
+                    app:iconSize="26dp"
+                    app:iconPadding="2dp"
+                    app:iconGravity="textStart"
+                    app:cornerRadius="24dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Doctor Name -->
+
+                <TextView
+                    android:id="@+id/tvDoctorName"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Dr. Amit Sharma"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#1B1B1B"
+                    app:layout_constraintStart_toEndOf="@id/imgDoctor"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+
+                <!-- Specialization -->
+
+                <TextView
+                    android:id="@+id/tvSpecialization"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Pediatrician"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#087F5B"
+                    app:layout_constraintStart_toStartOf="@id/tvDoctorName"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall"
+                    app:layout_constraintTop_toBottomOf="@id/tvDoctorName" />
+
+
+                <!-- Experience -->
+
+                <TextView
+                    android:id="@+id/tvExperience"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="8+ Years Experience"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvSpecialization"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall"
+                    app:layout_constraintTop_toBottomOf="@id/tvSpecialization" />
+
+
+                <!-- Hospital -->
+
+                <TextView
+                    android:id="@+id/tvHospital"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="📍 Aditya Hospital Sangli"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvExperience"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall"
+                    app:layout_constraintTop_toBottomOf="@id/tvExperience" />
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+        </androidx.cardview.widget.CardView>
+
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/doctorCard2"
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="3dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp">
+
+                <!-- Doctor Image -->
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/imgDoctor2"
+                    android:layout_width="82dp"
+                    android:layout_height="82dp"
+                    android:src="@drawable/ladiesdoctor"
+                    android:scaleType="centerCrop"
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#10A36A"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Call Button -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCall2"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#45A04A"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:icon="@drawable/call_24px"
+                    app:iconSize="26dp"
+                    app:iconPadding="2dp"
+                    app:iconGravity="textStart"
+                    android:textColor="@android:color/white"
+                    app:cornerRadius="24dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Doctor Name -->
+                <TextView
+                    android:id="@+id/tvDoctorName2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Dr. Priya Patel"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#1B1B1B"
+                    app:layout_constraintStart_toEndOf="@id/imgDoctor2"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall2"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Specialization -->
+                <TextView
+                    android:id="@+id/tvSpecialization2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Dermatologist"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#087F5B"
+                    app:layout_constraintStart_toStartOf="@id/tvDoctorName2"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall2"
+                    app:layout_constraintTop_toBottomOf="@id/tvDoctorName2" />
+
+
+                <!-- Experience -->
+                <TextView
+                    android:id="@+id/tvExperience2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="5+ Years Experience"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvSpecialization2"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall2"
+                    app:layout_constraintTop_toBottomOf="@id/tvSpecialization2" />
+
+                <!-- Hospital -->
+                <TextView
+                    android:id="@+id/tvHospital2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="📍 Magdum Multispecilist"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvExperience2"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall2"
+                    app:layout_constraintTop_toBottomOf="@id/tvExperience2" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/doctorCard3"
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="3dp">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:padding="12dp">
+
+                <!-- Doctor Image -->
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/imgDoctor3"
+                    android:layout_width="82dp"
+                    android:layout_height="82dp"
+                    android:src="@drawable/ladiesdoctor"
+                    android:scaleType="centerCrop"
+                    app:civ_border_width="2dp"
+                    app:civ_border_color="#10A36A"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Call Button -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCall3"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:backgroundTint="#45A04A"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:icon="@drawable/call_24px"
+                    app:iconSize="26dp"
+                    app:iconPadding="2dp"
+                    app:iconGravity="textStart"
+                    android:textColor="@android:color/white"
+                    app:cornerRadius="24dp"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintBottom_toBottomOf="parent" />
+
+
+                <!-- Doctor Name -->
+                <TextView
+                    android:id="@+id/tvDoctorName3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Dr.A.R.Mujawar"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#1B1B1B"
+                    app:layout_constraintStart_toEndOf="@id/imgDoctor3"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall3"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <!-- Specialization -->
+                <TextView
+                    android:id="@+id/tvSpecialization3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="Gynecologist"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#087F5B"
+                    app:layout_constraintStart_toStartOf="@id/tvDoctorName3"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall3"
+                    app:layout_constraintTop_toBottomOf="@id/tvDoctorName3" />
+
+
+                <!-- Experience -->
+                <TextView
+                    android:id="@+id/tvExperience3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="5+ Years Experience"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvSpecialization3"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall3"
+                    app:layout_constraintTop_toBottomOf="@id/tvSpecialization3" />
+
+                <!-- Hospital -->
+                <TextView
+                    android:id="@+id/tvHospital3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="3dp"
+                    android:layout_marginEnd="8dp"
+                    android:text="📍 Civil Hospital Sangli"
+                    android:textSize="13sp"
+                    android:textColor="#666666"
+                    app:layout_constraintStart_toStartOf="@id/tvExperience3"
+                    app:layout_constraintEnd_toStartOf="@id/btnCall3"
+                    app:layout_constraintTop_toBottomOf="@id/tvExperience3" />
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </androidx.cardview.widget.CardView>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/doctorCard4"
+            android:layout_width="match_parent"
+            android:layout_height="125dp"
+            android:layout_marginTop="12dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="3dp">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:padding="12dp">
+
+            <!-- Doctor Image -->
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/imgDoctor4"
+                android:layout_width="82dp"
+                android:layout_height="82dp"
+                android:src="@drawable/ladiesdoctor"
+                android:scaleType="centerCrop"
+                app:civ_border_width="2dp"
+                app:civ_border_color="#10A36A"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Call Button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCall4"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:backgroundTint="#45A04A"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                app:icon="@drawable/call_24px"
+                app:iconSize="26dp"
+                app:iconPadding="2dp"
+                app:iconGravity="textStart"
+                android:textColor="@android:color/black"
+                app:cornerRadius="24dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintBottom_toBottomOf="parent" />
+
+            <!-- Doctor Name -->
+            <TextView
+                android:id="@+id/tvDoctorName4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_marginEnd="8dp"
+                android:text="Dr.Swapnil Joshi"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:textColor="#1B1B1B"
+                app:layout_constraintStart_toEndOf="@id/imgDoctor4"
+                app:layout_constraintEnd_toStartOf="@id/btnCall4"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Specialization -->
+            <TextView
+                android:id="@+id/tvSpecialization4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="8dp"
+                android:text="General Physician"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:textColor="#087F5B"
+                app:layout_constraintStart_toStartOf="@id/tvDoctorName4"
+                app:layout_constraintEnd_toStartOf="@id/btnCall4"
+                app:layout_constraintTop_toBottomOf="@id/tvDoctorName4" />
+
+            <!-- Experience -->
+            <TextView
+                android:id="@+id/tvExperience4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:layout_marginEnd="8dp"
+                android:text="8+ Years Experience"
+                android:textSize="13sp"
+                android:textColor="#666666"
+                app:layout_constraintStart_toStartOf="@id/tvSpecialization4"
+                app:layout_constraintEnd_toStartOf="@id/btnCall4"
+                app:layout_constraintTop_toBottomOf="@id/tvSpecialization4" />
+
+            <!-- Hospital -->
+            <TextView
+                android:id="@+id/tvHospital4"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:layout_marginEnd="8dp"
+                android:text="📍 Swami Vivekanand Hospital"
+                android:textSize="13sp"
+                android:textColor="#666666"
+                app:layout_constraintStart_toStartOf="@id/tvExperience4"
+                app:layout_constraintEnd_toStartOf="@id/btnCall4"
+                app:layout_constraintTop_toBottomOf="@id/tvExperience4" />
+        </androidx.constraintlayout.widget.ConstraintLayout>
+    </androidx.cardview.widget.CardView>
+
+</LinearLayout>
+</ScrollView>

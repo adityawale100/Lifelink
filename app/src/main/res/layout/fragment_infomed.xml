@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true"
+    android:background="#F7F9FC">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- TITLE -->
+        <TextView
+            android:id="@+id/tvMedicineInfoTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI Medicine Information"
+            android:textSize="26sp"
+            android:textStyle="bold"
+            android:textColor="#172033"
+            android:gravity="center"
+            android:layout_marginBottom="8dp"/>
+
+
+        <TextView
+            android:id="@+id/tvMedicineInfoSubtitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Enter the medicine name and strength to get information"
+            android:textSize="14sp"
+            android:textColor="#687386"
+            android:gravity="center"
+            android:layout_marginBottom="24dp"/>
+
+
+        <!-- INPUT CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/medicineInputCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <!-- Medicine Name -->
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Medicine Name"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#343B4A"
+                    android:layout_marginBottom="6dp"/>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMedicineName"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Enter medicine name"
+                    android:layout_marginBottom="16dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMedicineName"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="textCapSentences"
+                        android:maxLines="1"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <!-- Strength -->
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Medicine Strength"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:textColor="#343B4A"
+                    android:layout_marginBottom="6dp"/>
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilMedicineStrength"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="Example: 500 mg"
+                    android:layout_marginBottom="18dp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etMedicineStrength"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="text"
+                        android:maxLines="1"/>
+
+                </com.google.android.material.textfield.TextInputLayout>
+
+
+                <!-- GET INFORMATION BUTTON -->
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGetMedicineInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="55dp"
+                    android:text="Get Medicine Information"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:textAllCaps="false"
+                    android:backgroundTint="#029A9C"
+                    app:cornerRadius="14dp"
+                    app:icon="@drawable/outline_admin_meds_24"
+                    app:iconGravity="textStart"
+                    app:iconPadding="8dp"/>
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- AI RESULT TITLE -->
+        <TextView
+            android:id="@+id/tvResultTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="AI Generated Information"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:textColor="#172033"
+            android:layout_marginBottom="10dp"
+            android:visibility="gone"/>
+
+
+        <!-- RESULT CARD -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/medicineInfoCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone"
+            app:cardCornerRadius="20dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@android:color/white"
+            android:layout_marginBottom="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="18dp">
+
+                <!-- MEDICINE HEADER -->
+                <TextView
+                    android:id="@+id/tvResultMedicineName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Paracetamol 500 mg"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="#172033"
+                    android:layout_marginBottom="20dp"/>
+                <!-- USES -->
+                <TextView
+                    android:id="@+id/tvUsesTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Uses"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#10A37F"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvMedicineUses"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Information about the common uses of this medicine will appear here."
+                    android:textSize="15sp"
+                    android:textColor="#4E5868"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- SUITABLE FOR -->
+                <TextView
+                    android:id="@+id/tvSuitableTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Suitable For"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#2878D8"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvSuitableFor"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Adults, children or older adults information will appear here."
+                    android:textSize="15sp"
+                    android:textColor="#4E5868"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- WHEN TO TAKE -->
+                <TextView
+                    android:id="@+id/tvWhenToTakeTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="When to Take"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#E88A00"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvWhenToTake"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Information about whether it is generally taken with or without food will appear here."
+                    android:textSize="15sp"
+                    android:textColor="#4E5868"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- GENERAL INFORMATION -->
+                <TextView
+                    android:id="@+id/tvGeneralInfoTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="General Information"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#2878D8"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvGeneralInfo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="General information about the medicine will appear here."
+                    android:textSize="15sp"
+                    android:textColor="#4E5868"
+                    android:lineSpacingExtra="4dp"
+                    android:layout_marginBottom="20dp"/>
+
+                <!-- PRECAUTIONS -->
+                <TextView
+                    android:id="@+id/tvPrecautionsTitle"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Important Precautions"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="#D9363E"
+                    android:layout_marginBottom="6dp"/>
+
+                <TextView
+                    android:id="@+id/tvPrecautions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Important precautions will appear here."
+                    android:textSize="15sp"
+                    android:textColor="#4E5868"
+                    android:lineSpacingExtra="4dp"/>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- DISCLAIMER -->
+        <TextView
+            android:id="@+id/tvMedicineDisclaimer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⚠ This information is for general knowledge only. Always consult a doctor or pharmacist for medical advice."
+            android:textSize="12sp"
+            android:textColor="#765C22"
+            android:background="#FFF3D6"
+            android:padding="14dp"
+            android:lineSpacingExtra="3dp"
+            android:visibility="gone"/>
+    </LinearLayout>
+</ScrollView>

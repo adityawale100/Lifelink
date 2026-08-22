@@ -1,31 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
+
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Step Counter -->
+    <uses-permission
+        android:name="android.permission.ACTIVITY_RECOGNITION" />
+
+    <!-- Internet / Firebase -->
+    <uses-permission
+        android:name="android.permission.INTERNET" />
+
+    <!-- Location -->
+    <uses-permission
+        android:name="android.permission.ACCESS_FINE_LOCATION" />
+
+    <uses-permission
+        android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Medicine Reminder -->
+    <uses-permission
+        android:name="android.permission.POST_NOTIFICATIONS" />
+
+    <uses-permission
+        android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+
 
     <application
         android:allowBackup="true"
         android:label="@string/app_name"
         android:theme="@style/Theme.SplashScreenDemo">
+
+
+        <!-- Signup -->
         <activity
             android:name=".signup"
             android:exported="false" />
-        <activity
-            android:name=".onboarding"
-            android:exported="false" />
+
+
+        <!-- Login -->
         <activity
             android:name=".Login"
             android:exported="false" />
+
+
+        <!-- Splash Screen -->
         <activity
             android:name=".splashdemo"
             android:exported="true">
-            <intent-filter>
-                <action android:name="android.intent.action.MAIN" />
 
-                <category android:name="android.intent.category.LAUNCHER" />
+            <intent-filter>
+
+                <action
+                    android:name="android.intent.action.MAIN" />
+
+                <category
+                    android:name="android.intent.category.LAUNCHER" />
+
             </intent-filter>
+
         </activity>
+
+
+        <!-- Main Activity -->
         <activity
             android:name=".MainActivity"
             android:exported="false" />
+
+
+        <!-- Medicine Alarm Receiver -->
+        <receiver
+            android:name=".MedicineAlarmReceiver"
+            android:exported="false" />
+
     </application>
 
 </manifest>

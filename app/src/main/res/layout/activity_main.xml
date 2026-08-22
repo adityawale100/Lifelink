@@ -1,14 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 
-<androidx.drawerlayout.widget.DrawerLayout android:id="@+id/drawerLayout"
+<androidx.drawerlayout.widget.DrawerLayout
+    android:id="@+id/drawerLayout"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto">
 
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -27,7 +26,7 @@
             android:paddingStart="8dp"
             android:paddingEnd="9dp">
 
-            <!-- Hamburger Menu icon -->
+            <!-- Hamburger icon (3 lines) -->
             <ImageView
                 android:id="@+id/imgMenu"
                 android:layout_width="24dp"
@@ -36,9 +35,10 @@
                 android:contentDescription="Menu"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent">
+            </ImageView>
 
-            <!-- App Logo -->
+            <!-- lifelink Logo -->
             <ImageView
                 android:id="@+id/imgLogo"
                 android:layout_width="40dp"
@@ -48,9 +48,10 @@
                 android:contentDescription="Logo"
                 app:layout_constraintStart_toEndOf="@id/imgMenu"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent">
+            </ImageView>
 
-            <!-- App Name -->
+            <!-- Lifelink AI text -->
             <TextView
                 android:id="@+id/txtTitle"
                 android:layout_width="0dp"
@@ -62,9 +63,10 @@
                 android:textStyle="bold"
                 app:layout_constraintStart_toEndOf="@id/imgLogo"
                 app:layout_constraintEnd_toStartOf="@id/imgNotification"
-                app:layout_constraintTop_toTopOf="@id/imgLogo" />
+                app:layout_constraintTop_toTopOf="@id/imgLogo">
+            </TextView>
 
-            <!-- Tagline -->
+            <!-- smart care better helth -->
             <TextView
                 android:id="@+id/txtTagline"
                 android:layout_width="0dp"
@@ -77,9 +79,10 @@
                 android:textSize="10sp"
                 app:layout_constraintStart_toStartOf="@id/txtTitle"
                 app:layout_constraintEnd_toStartOf="@id/imgNotification"
-                app:layout_constraintTop_toBottomOf="@id/txtTitle" />
+                app:layout_constraintTop_toBottomOf="@id/txtTitle">
+            </TextView>
 
-            <!-- Notification Icon -->
+            <!-- Notification bell -->
             <ImageView
                 android:id="@+id/imgNotification"
                 android:layout_width="24dp"
@@ -89,24 +92,26 @@
                 android:contentDescription="Notifications"
                 app:layout_constraintEnd_toStartOf="@id/imgProfile"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent">
+            </ImageView>
 
             <!-- Profile Icon -->
             <ImageView
                 android:id="@+id/imgProfile"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:src="@drawable/profile_circle_svgrepo_com"
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:scaleType="fitXY"
+                android:src="@drawable/pro"
                 android:contentDescription="Profile"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent"
-                app:layout_constraintBottom_toBottomOf="parent" />
+                app:layout_constraintBottom_toBottomOf="parent" >
+            </ImageView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
-
     </androidx.appcompat.widget.Toolbar>
 
-    <!-- Screen Content -->
+    <!-- Main screen for all fragment-->
     <FrameLayout
         android:id="@+id/fl"
         android:layout_width="0dp"
@@ -114,8 +119,8 @@
         app:layout_constraintBottom_toTopOf="@id/bottomCard"
         app:layout_constraintTop_toBottomOf="@+id/toolbar"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        />
+        app:layout_constraintStart_toStartOf="parent">
+    </FrameLayout>
 
     <!-- Bottom Navigation -->
     <com.google.android.material.card.MaterialCardView
@@ -137,7 +142,8 @@
             app:itemIconTint="@color/nav_selector"
             app:itemTextColor="@color/nav_selector"
             app:labelVisibilityMode="labeled"
-            app:menu="@menu/bottom_menu"/>
+            app:menu="@menu/bottom_menu">
+        </com.google.android.material.bottomnavigation.BottomNavigationView>
 
     </com.google.android.material.card.MaterialCardView>
 </androidx.constraintlayout.widget.ConstraintLayout>
@@ -147,6 +153,7 @@
         android:layout_width="300dp"
         android:layout_height="match_parent"
         android:layout_gravity="start"
-        app:menu="@menu/drawer_menu"/>
+        app:menu="@menu/drawer_menu">
+    </com.google.android.material.navigation.NavigationView>
 
 </androidx.drawerlayout.widget.DrawerLayout>

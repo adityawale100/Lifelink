@@ -1,0 +1,300 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F5F9F7"
+    android:fillViewport="true">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:id="@+id/headerLayout"
+            android:layout_width="match_parent"
+            android:layout_height="390dp"
+            android:background="#087F5B"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <!-- Title -->
+            <TextView
+                android:id="@+id/tvHeaderTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Doctor Details"
+                android:textColor="@android:color/white"
+                android:textSize="20sp"
+                android:textStyle="bold"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+
+            <!-- Doctor Image -->
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/imgDoctorDetails"
+                android:layout_width="170dp"
+                android:layout_height="170dp"
+                android:layout_marginTop="45dp"
+                android:background="@drawable/doctorimagecircular"
+                android:src="@drawable/ladiesdoctor"
+                android:scaleType="centerCrop"
+                app:civ_border_width="4dp"
+                app:civ_border_color="@android:color/white"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintEnd_toEndOf="parent" />
+
+
+            <!-- Experience Badge -->
+
+            <androidx.cardview.widget.CardView
+                android:id="@+id/experienceCard"
+                android:layout_width="105dp"
+                android:layout_height="55dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="3dp"
+                android:layout_marginTop="10dp"
+
+                app:cardBackgroundColor="#18A66B"
+                app:layout_constraintTop_toBottomOf="@+id/imgDoctorDetails"
+                app:layout_constraintStart_toStartOf="@+id/imgDoctorDetails"
+                app:layout_constraintEnd_toEndOf="@+id/imgDoctorDetails">
+
+                <TextView
+                    android:id="@+id/tvExperience"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:gravity="center"
+                    android:text="8+ Years\nExperience"
+                    android:textColor="@android:color/white"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+            </androidx.cardview.widget.CardView>
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+        <!-- ================= WHITE CONTENT AREA ================= -->
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/contentCard"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:layout_marginTop="315dp"
+            app:cardCornerRadius="35dp"
+            app:cardElevation="2dp"
+            app:cardBackgroundColor="@android:color/white"
+            app:layout_constraintTop_toTopOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="24dp"
+                android:paddingTop="115dp">
+
+
+                <!-- Doctor Name -->
+
+                <TextView
+                    android:id="@+id/tvDoctorName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="Dr. Amit Sharma"
+                    android:textColor="#151515"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+
+                <!-- Specialization -->
+
+                <TextView
+                    android:id="@+id/tvSpecialization"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:gravity="center"
+                    android:text="Cardiologist"
+                    android:textColor="#087F5B"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+
+                <!-- Hospital -->
+
+                <TextView
+                    android:id="@+id/tvHospital"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="⌖  ABC Hospital, Mumbai"
+                    android:textColor="#424242"
+                    android:textSize="16sp" />
+
+
+                <!-- ================= ABOUT DOCTOR ================= -->
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="28dp"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="2dp"
+                    app:cardBackgroundColor="#FFFFFF">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="20dp">
+
+
+                        <!-- About Title -->
+
+                        <TextView
+                            android:id="@+id/tvAboutTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="♙  About Doctor"
+                            android:textColor="#087F5B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+
+                        <!-- About Description -->
+
+                        <TextView
+                            android:id="@+id/tvAbout"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:lineSpacingExtra="4dp"
+                            android:text="Dr. Amit Sharma is a highly experienced Cardiologist with more than 8 years of experience in handling critical heart related diseases."
+                            android:textColor="#4B5563"
+                            android:textSize="16sp" />
+
+
+                        <!-- Divider -->
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="20dp"
+                            android:background="#E5E7EB" />
+
+
+                        <!-- Consultation Type -->
+
+                        <TextView
+                            android:id="@+id/tvConsultationTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="♙  Consultation Type"
+                            android:textColor="#087F5B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tvConsultationType"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="Audio Call"
+                            android:textColor="#202124"
+                            android:textSize="16sp" />
+
+
+                        <!-- Divider -->
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="20dp"
+                            android:background="#E5E7EB" />
+
+
+                        <!-- Available Time -->
+
+                        <TextView
+                            android:id="@+id/tvAvailableTitle"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="20dp"
+                            android:text="◷  Available Time"
+                            android:textColor="#087F5B"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+
+                        <TextView
+                            android:id="@+id/tvAvailableTime"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="10:00 AM - 01:00 PM   |   05:00 PM - 08:00 PM"
+                            android:textColor="#202124"
+                            android:textSize="16sp" />
+
+                    </LinearLayout>
+
+                </androidx.cardview.widget.CardView>
+
+
+                <!-- ================= CALL BUTTON ================= -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnCallDoctor"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="24dp"
+                    android:text="☎   Call Doctor Now"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:backgroundTint="#18A66B"
+                    app:cornerRadius="15dp" />
+
+
+                <!-- ================= MESSAGE BUTTON ================= -->
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="60dp"
+                    android:layout_marginTop="12dp"
+                    android:text="💬   Send Message"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:textColor="#4B5563"
+                    android:backgroundTint="@android:color/white"
+                    android:insetTop="0dp"
+                    android:insetBottom="0dp"
+                    app:strokeColor="#D1D5DB"
+                    app:strokeWidth="2dp"
+                    app:cornerRadius="15dp" />
+
+            </LinearLayout>
+
+        </androidx.cardview.widget.CardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</ScrollView>

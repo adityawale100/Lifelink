@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <!-- Empty screen -->
+    <LinearLayout
+        android:id="@+id/emptyLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:padding="24dp">
+
+        <!-- Background Image -->
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="250dp"
+            android:src="@drawable/medreminder"
+            android:scaleType="fitCenter" />
+
+        <!-- Feature Title -->
+        <TextView
+            android:id="@+id/tvMedicineTipTitle"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:text="Stay on Track with Your Medicines"
+            android:textColor="#183B3B"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+
+        <!-- Feature Description -->
+        <TextView
+            android:id="@+id/tvMedicineTip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:text="Set reminders for your medicines and stay on track with your daily doses. Never miss an important medication reminder."
+            android:textColor="#667575"
+            android:textSize="14sp" />
+
+
+        <!-- Get Medicine Information Button -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/setreminderbtn"
+            android:layout_width="match_parent"
+            android:layout_height="55dp"
+            android:layout_marginTop="24dp"
+            android:text="Set Reminder"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            android:textColor="@android:color/white"
+            android:textAllCaps="false"
+            android:backgroundTint="#029A9C"
+            app:cornerRadius="14dp"
+            app:icon="@drawable/outline_admin_meds_24"
+            app:iconGravity="textStart"
+            app:iconPadding="8dp" />
+
+    </LinearLayout>
+
+
+    <!-- Medicine list screen -->
+    <LinearLayout
+        android:id="@+id/medicineContent"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:visibility="gone">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvMedicineList"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAddAnotherMedicine"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:text="Add Another Medicine"
+            android:textAllCaps="false" />
+
+    </LinearLayout>
+</FrameLayout>

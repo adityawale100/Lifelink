@@ -16,11 +16,10 @@ import com.google.firebase.auth.FirebaseAuth;
 
 public class splashdemo extends AppCompatActivity {
 
-    private ProgressBar progressBar;
-    private ImageView iv;
-    private FirebaseAuth auth;
-
-    private int progress = 0;
+    ProgressBar progressBar;
+    ImageView iv;
+    FirebaseAuth auth;
+    int progress = 0;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -30,7 +29,6 @@ public class splashdemo extends AppCompatActivity {
 
         progressBar = findViewById(R.id.progressBar);
         iv = findViewById(R.id.splashImage);
-
         auth = FirebaseAuth.getInstance();
 
         Animation animation = AnimationUtils.loadAnimation(this, R.anim.animation);
@@ -49,7 +47,7 @@ public class splashdemo extends AppCompatActivity {
                     handler.postDelayed(this, 60);
                 } else {
 
-                    // Splash completed, now check login status
+                    //check login status
                     if (auth.getCurrentUser() != null) {
                         startActivity(new Intent(splashdemo.this, MainActivity.class));
                     } else {

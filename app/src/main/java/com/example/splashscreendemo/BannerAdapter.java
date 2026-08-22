@@ -8,6 +8,9 @@ import android.widget.ImageView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
+
+
+
 public class BannerAdapter extends RecyclerView.Adapter<BannerAdapter.MyViewHolder>{
 
     int banner[];

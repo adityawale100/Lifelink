@@ -6,8 +6,6 @@
     android:layout_height="match_parent">
 
 <androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:padding="15dp"
@@ -119,7 +117,313 @@
         app:layout_constraintEnd_toEndOf="parent">
     </androidx.recyclerview.widget.RecyclerView>
 
+        <!-- HEALTH OVERVIEW CARD  -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/healthOverviewCard"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            app:cardBackgroundColor="@android:color/white"
+            app:cardCornerRadius="20dp"
+            app:strokeWidth="0.5dp"
+            android:layout_marginTop="20dp"
+            app:layout_constraintTop_toBottomOf="@+id/recycleview"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintEnd_toEndOf="parent">
+
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:padding="20dp">
+
+                <!-- HEADER ICON -->
+                <ImageView
+                    android:id="@+id/ivHealthIcon"
+                    android:layout_width="30dp"
+                    android:layout_height="30dp"
+                    android:contentDescription="Health"
+                    android:src="@drawable/loginlogo"
+                    app:tint="#10B981"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintBottom_toBottomOf="@id/tvHealthTitle" />
+
+                <!--TITLE  -->
+                <TextView
+                    android:id="@+id/tvHealthTitle"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:text="Health Overview"
+                    android:textColor="#102A56"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/ivHealthIcon"
+                    app:layout_constraintEnd_toStartOf="@id/tvEditHealth" />
+
+                <!-- EDIT  -->
+                <TextView
+                    android:id="@+id/tvEditHealth"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:drawableEnd="@drawable/viewallarrow"
+                    android:drawablePadding="5dp"
+                    android:gravity="center_vertical"
+                    android:text="Edit"
+                    android:textColor="#71809B"
+                    android:textSize="16sp"
+                    app:layout_constraintTop_toTopOf="@id/tvHealthTitle"
+                    app:layout_constraintBottom_toBottomOf="@id/tvHealthTitle"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- STEPS CARD-->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardSteps"
+                    android:layout_width="0dp"
+                    android:layout_height="150dp"
+                    android:layout_marginTop="10dp"
+                    android:layout_marginEnd="6dp"
+                    app:cardBackgroundColor="#F1FBF9"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintTop_toBottomOf="@id/tvHealthTitle"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/cardWater">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:padding="14dp">
+
+                        <!-- Icon -->
+                        <ImageView
+                            android:id="@+id/ivSteps"
+                            android:layout_width="27dp"
+                            android:layout_height="27dp"
+                            android:contentDescription="Steps"
+                            android:src="@drawable/loginlogo"
+                            app:tint="#10B981"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <!-- Label -->
+                        <TextView
+                            android:id="@+id/tvStepsLabel"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="7dp"
+                            android:text="Steps"
+                            android:textColor="#0BB981"
+                            android:textSize="15sp"
+                            android:textStyle="bold"
+                            app:layout_constraintTop_toTopOf="@id/ivSteps"
+                            app:layout_constraintBottom_toBottomOf="@id/ivSteps"
+                            app:layout_constraintStart_toEndOf="@id/ivSteps" />
+
+                        <!-- Value -->
+
+                        <TextView
+                            android:id="@+id/tvSteps"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:text="4,250"
+                            android:textColor="#102A56"
+                            android:textSize="24sp"
+                            android:textStyle="bold"
+                            app:layout_constraintTop_toBottomOf="@id/ivSteps"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <!-- Goal -->
+
+                        <TextView
+                            android:id="@+id/tvStepsGoal"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="/10,000 steps"
+                            android:textColor="#71809B"
+                            android:textSize="14sp"
+                            app:layout_constraintTop_toBottomOf="@id/tvSteps"
+                            app:layout_constraintStart_toStartOf="parent" />
+
+                        <!-- Progress -->
+                        <ProgressBar
+                            android:id="@+id/progressSteps"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="0dp"
+                            android:layout_height="7dp"
+                            android:layout_marginTop="10dp"
+                            android:backgroundTint="#DCEAE8"
+                            android:max="100"
+                            android:progress="42"
+                            android:progressTint="#18C47E"
+                            app:layout_constraintTop_toBottomOf="@id/tvStepsGoal"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent" />
+
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                </com.google.android.material.card.MaterialCardView>
 
 
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <!-- WATER CARD -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/cardWater"
+                    android:layout_width="0dp"
+                    android:layout_height="150dp"
+                    android:layout_marginStart="3dp"
+                    android:layout_marginEnd="3dp"
+                    app:cardBackgroundColor="#F2F8FF"
+                    app:cardCornerRadius="10dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintTop_toTopOf="@id/cardSteps"
+                    app:layout_constraintStart_toEndOf="@id/cardSteps"
+                    app:layout_constraintEnd_toStartOf="@id/cardSleep" />
+
+                <!-- Water content -->
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/waterContent"
+                    android:layout_width="0dp"
+                    android:layout_height="150dp"
+                    android:padding="12dp"
+                    app:layout_constraintTop_toTopOf="@id/cardWater"
+                    app:layout_constraintBottom_toBottomOf="@id/cardWater"
+                    app:layout_constraintStart_toStartOf="@id/cardWater"
+                    app:layout_constraintEnd_toEndOf="@id/cardWater">
+
+                    <ImageView
+                        android:id="@+id/ivWater"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:contentDescription="Water"
+                        android:src="@drawable/loginlogo"
+                        app:tint="#2196F3"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvWaterLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="Distance"
+                        android:textColor="#168BE5"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toTopOf="@id/ivWater"
+                        app:layout_constraintBottom_toBottomOf="@id/ivWater"
+                        app:layout_constraintStart_toEndOf="@id/ivWater" />
+
+                    <TextView
+                        android:id="@+id/tvWater"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:text="2.8km"
+                        android:textColor="#102A56"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toBottomOf="@id/ivWater"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+
+                    <ProgressBar
+                        android:id="@+id/progressWater"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="7dp"
+                        android:layout_marginTop="10dp"
+                        android:backgroundTint="#DCE8F3"
+                        android:max="100"
+                        android:progress="75"
+                        android:progressTint="#2196F3"
+                        app:layout_constraintTop_toBottomOf="@id/tvWater"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent" />
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+
+
+                <!-- SLEEP CARD  -->
+
+                <androidx.cardview.widget.CardView
+                    android:id="@+id/cardSleep"
+                    android:layout_width="0dp"
+                    android:layout_height="150dp"
+                    android:layout_marginStart="6dp"
+                    app:cardBackgroundColor="#F8F6FF"
+                    app:cardCornerRadius="18dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp"
+                    app:layout_constraintTop_toTopOf="@id/cardSteps"
+                    app:layout_constraintStart_toEndOf="@id/cardWater"
+                    app:layout_constraintEnd_toEndOf="parent" />
+
+                <!-- Sleep content -->
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:id="@+id/sleepContent"
+                    android:layout_width="0dp"
+                    android:layout_height="150dp"
+                    android:padding="10dp"
+                    app:layout_constraintTop_toTopOf="@id/cardSleep"
+                    app:layout_constraintBottom_toBottomOf="@id/cardSleep"
+                    app:layout_constraintStart_toStartOf="@id/cardSleep"
+                    app:layout_constraintEnd_toEndOf="@id/cardSleep">
+
+                    <ImageView
+                        android:id="@+id/ivSleep"
+                        android:layout_width="27dp"
+                        android:layout_height="27dp"
+                        android:contentDescription="Sleep"
+                        android:src="@drawable/loginlogo"
+                        app:tint="#7657E8"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <TextView
+                        android:id="@+id/tvSleepLabel"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="3dp"
+                        android:text="Calories"
+                        android:textColor="#7358E7"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toTopOf="@id/ivSleep"
+                        app:layout_constraintBottom_toBottomOf="@id/ivSleep"
+                        app:layout_constraintStart_toEndOf="@id/ivSleep" />
+
+                    <TextView
+                        android:id="@+id/tvSleep"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="15dp"
+                        android:text="180Kcal"
+                        android:textColor="#102A56"
+                        android:textSize="20sp"
+                        android:textStyle="bold"
+                        app:layout_constraintTop_toBottomOf="@id/ivSleep"
+                        app:layout_constraintStart_toStartOf="parent" />
+
+                    <ProgressBar
+                        android:id="@+id/progressSleep"
+                        style="?android:attr/progressBarStyleHorizontal"
+                        android:layout_width="0dp"
+                        android:layout_height="7dp"
+                        android:layout_marginTop="15dp"
+                        android:backgroundTint="#E3DFF4"
+                        android:max="100"
+                        android:progress="90"
+                        android:progressTint="#7657E8"
+                        app:layout_constraintTop_toBottomOf="@id/tvSleep"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent">
+                    </ProgressBar>
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.constraintlayout.widget.ConstraintLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.core.widget.NestedScrollView>

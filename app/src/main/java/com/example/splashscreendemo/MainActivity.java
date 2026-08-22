@@ -20,11 +20,17 @@ import com.google.android.material.navigation.NavigationBarView;
 
 public class MainActivity extends AppCompatActivity {
 
-    private DrawerLayout drawerLayout;
-    private ImageView imgMenu;
-    private Toolbar toolbar;
+    DrawerLayout drawerLayout;
+    ImageView imgMenu;
+    Toolbar toolbar;
 
     HomeFragment hf=new HomeFragment();
+    weightFragment wf=new weightFragment();
+    profileFragment pf=new profileFragment();
+    bloodfragment bf=new bloodfragment();
+    doctorFragment df=new doctorFragment();
+    infomedFragment imf=new infomedFragment();
+    medicineremFragment mrf=new medicineremFragment();
 
     BottomNavigationView bottomNavigation;
 
@@ -52,6 +58,22 @@ public class MainActivity extends AppCompatActivity {
                 if(menuItem.getItemId()==R.id.home)
                 {
                     getSupportFragmentManager().beginTransaction().replace(R.id.fl,hf).commit();
+                }
+                if(menuItem.getItemId()==R.id.donor)
+                {
+                    getSupportFragmentManager().beginTransaction().replace(R.id.fl,bf).commit();
+                }
+                if(menuItem.getItemId()==R.id.add)
+                {
+                    getSupportFragmentManager().beginTransaction().replace(R.id.fl,imf).commit();
+                }
+                if(menuItem.getItemId()==R.id.profile)
+                {
+                    getSupportFragmentManager().beginTransaction().replace(R.id.fl,pf).commit();
+                }
+                if(menuItem.getItemId()==R.id.health)
+                {
+                    getSupportFragmentManager().beginTransaction().replace(R.id.fl,df).commit();
                 }
                 return false;
             }
